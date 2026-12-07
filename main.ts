@@ -41,6 +41,11 @@ function assertSingleLine(text: string): void {
   if (text.includes("\n") || text.includes("\r")) {
     throw new Error("entry must be a single line");
   }
+  // Reject any other control character too: a tab or escape byte
+  // would break the one-line file even without a newline.
+  if (/[\u0000-\u001f\u007f]/.test(text)) {
+    throw new Error("entry must not contain control characters");
+  }
 }
 
 assertSingleLine(ENTRY);
